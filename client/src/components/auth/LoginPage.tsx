@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Lock, Mail, Send, User } from 'lucide-react';
+import { Lock, Mail, User } from 'lucide-react';
 import { apiRequest } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 
@@ -61,20 +61,16 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-        <div className="bg-[#0F294A] px-8 py-7 text-white border-b-4 border-[#0D9488]">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-11 h-11 rounded-xl bg-teal-500/20 flex items-center justify-center border border-teal-400/30">
-              <Send className="w-5 h-5 text-[#5EEAD4]" />
-            </div>
-            <div>
-              <h1 className="text-xl font-bold tracking-tight">Sendora</h1>
-              <p className="text-xs text-teal-200 font-medium tracking-wide">
-                Send Smarter. Reach Further.
-              </p>
-            </div>
-          </div>
-          <p className="text-xs text-slate-300 mt-3 leading-relaxed">
-            Production bulk email automation platform with verified sender authentication, dynamic
+        <div className="bg-white px-8 pt-6 pb-5 border-b border-slate-100 flex flex-col items-center text-center">
+          <img
+            src="/sendora-logo.png"
+            alt="Sendora — Send Smarter. Reach Further."
+            className="h-16 w-auto object-contain"
+          />
+        </div>
+        <div className="bg-[#0F294A] px-8 py-4 text-white border-b-4 border-[#0D9488]">
+          <p className="text-xs text-slate-200 leading-relaxed text-center">
+            Bulk email automation platform with verified sender authentication, dynamic
             personalization, and compliance suppression.
           </p>
         </div>

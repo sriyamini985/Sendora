@@ -842,7 +842,28 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
       {showImageModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
           <div className="bg-white rounded-2xl p-6 max-w-sm w-full space-y-3">
-            <h3 className="text-sm font-bold text-[#0F294A]">Insert Image or Society Logo</h3>
+            <h3 className="text-sm font-bold text-[#0F294A]">Insert Image or Logo</h3>
+            <button
+              type="button"
+              onClick={() => {
+                void fetch('/sendora-logo.png')
+                  .then((r) => r.blob())
+                  .then((blob) => {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                      if (typeof reader.result === 'string') {
+                        setImgUrl(reader.result);
+                        setImgAlt('Sendora — Send Smarter. Reach Further.');
+                        setImgWidth('200');
+                      }
+                    };
+                    reader.readAsDataURL(blob);
+                  });
+              }}
+              className="w-full py-2 px-3 rounded-lg border border-teal-200 bg-teal-50 text-teal-800 text-xs font-semibold hover:bg-teal-100"
+            >
+              Use Official Sendora Logo
+            </button>
             <input
               value={imgUrl}
               onChange={(e) => setImgUrl(e.target.value)}

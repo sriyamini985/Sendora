@@ -41,25 +41,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const navContent = (
     <div className="flex flex-col h-full bg-[#0F294A] text-white w-64">
-      <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 64 64" className="w-6 h-6" fill="none">
-              <path d="M10 20L54 11L42 53L31 35L10 20Z" fill="#0D9488" />
-              <path d="M54 11L31 35L25 45L26 31L54 11Z" fill="#5EEAD4" />
-            </svg>
-          </div>
-          <div>
-            <div className="text-base font-bold leading-tight tracking-tight">Sendora</div>
-            <div className="text-[10px] text-teal-300 font-medium tracking-wide">
-              Send Smarter. Reach Further.
-            </div>
-          </div>
+      <div className="px-4 py-4 border-b border-white/10 flex items-center justify-between gap-2">
+        <div className="bg-white rounded-xl px-3 py-1.5 shadow-xs flex-1 flex items-center justify-center overflow-hidden">
+          <img
+            src="/sendora-logo.png"
+            alt="Sendora — Send Smarter. Reach Further."
+            className="h-10 w-auto object-contain"
+          />
         </div>
         <button
           type="button"
           onClick={onCloseMobile}
-          className="lg:hidden text-slate-300 hover:text-white p-1"
+          className="lg:hidden text-slate-300 hover:text-white p-1 shrink-0"
         >
           <X className="w-5 h-5" />
         </button>
