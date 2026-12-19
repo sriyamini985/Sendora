@@ -1,6 +1,12 @@
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? '';
+
 function getCookie(name: string): string {
   const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
   return match ? decodeURIComponent(match[1]) : '';
+}
+
+export function getApiUrl(path: string): string {
+  return `${API_BASE}/api${path}`;
 }
 
 export class ApiError extends Error {
@@ -32,7 +38,7 @@ export async function apiRequest<T>(
     }
   }
 
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(getApiUrl(path), {
     ...options,
     headers,
     credentials: 'include',
@@ -55,7 +61,7 @@ export async function apiRequest<T>(
 }
 
 export async function apiDownload(path: string, filename: string): Promise<void> {
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(getApiUrl(path), {
     credentials: 'include',
   });
   if (!response.ok) {

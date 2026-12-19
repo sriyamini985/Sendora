@@ -59,8 +59,8 @@ authRouter.post('/register', authRateLimiter, (req, res, next) => {
 
     res.cookie(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
-      sameSite: 'lax',
-      secure: env.NODE_ENV === 'production',
+      sameSite: env.COOKIE_SAME_SITE,
+      secure: env.NODE_ENV === 'production' || env.COOKIE_SAME_SITE === 'none',
       maxAge: 12 * 60 * 60 * 1000,
       path: '/',
     });
@@ -83,8 +83,8 @@ authRouter.post('/login', authRateLimiter, (req, res, next) => {
     const token = signSessionToken(admin);
     res.cookie(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
-      sameSite: 'lax',
-      secure: env.NODE_ENV === 'production',
+      sameSite: env.COOKIE_SAME_SITE,
+      secure: env.NODE_ENV === 'production' || env.COOKIE_SAME_SITE === 'none',
       maxAge: 12 * 60 * 60 * 1000,
       path: '/',
     });

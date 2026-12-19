@@ -11,7 +11,7 @@ import {
   Clock,
   AlertTriangle,
 } from 'lucide-react';
-import { apiRequest } from '../../api/client';
+import { apiRequest, getApiUrl } from '../../api/client';
 import type { Campaign, QueueProgressEvent } from '../../types';
 import { StatusBadge } from '../common/StatusBadge';
 import { ConfirmModal } from '../common/ConfirmModal';
@@ -54,7 +54,7 @@ export const CampaignLiveMonitor: React.FC<CampaignLiveMonitorProps> = ({
   }, [loadCampaign]);
 
   useEffect(() => {
-    const source = new EventSource(`/api/campaigns/${campaignId}/stream`, {
+    const source = new EventSource(getApiUrl(`/campaigns/${campaignId}/stream`), {
       withCredentials: true,
     });
 

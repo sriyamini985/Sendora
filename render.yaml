@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: sendora-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: sendora-data
+      mountPath: /app/server/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: SQLITE_DB_PATH
+        value: /app/server/data/sendora.sqlite
+      - key: APP_NAME
+        value: Sendora
+      - key: APP_TAGLINE
+        value: Send Smarter. Reach Further.
+      - key: GMAIL_SENDER_ADDRESS
+        value: brainandspinesociety.bass@gmail.com
+      - key: GMAIL_SENDER_NAME
+        value: Sendora
+      - key: SOCIETY_CONTACT_EMAIL
+        value: brainandspinesociety.bass@gmail.com
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: APP_BASE_URL
+        sync: false
+      - key: SERVER_BASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false

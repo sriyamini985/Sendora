@@ -83,9 +83,32 @@ server {
 
 ---
 
-## 4. Build & Run with Docker or Node.js
+## 4. Build & Run (Vercel Frontend + Persistent Backend, or Docker)
 
-### Docker Compose
+### Recommended Split Deployment: Frontend on Vercel + Backend on Render / Railway
+
+Because Sendora uses a persistent background email queue, SSE progress streams, and SQLite/PostgreSQL storage, deploy the **frontend (`client/`) on Vercel** and the **backend (`server/`) on Render, Railway, or Fly.io**:
+
+1. **Deploy Backend (`server/`) via `render.yaml` / `Dockerfile`:**
+   - Connect your GitHub repository in Render (Blueprint uses `render.yaml`) or Railway (`Dockerfile`).
+   - Mount persistent storage at `/app/server/data` (1 GB+).
+   - Set environment variables:
+     - `NODE_ENV=production`
+     - `APP_BASE_URL=https://<your-vercel-app>.vercel.app`
+     - `SERVER_BASE_URL=https://<your-backend-domain>`
+     - `CORS_ORIGINS=https://<your-vercel-app>.vercel.app`
+     - `COOKIE_SAME_SITE=none` (required if frontend and backend are on different domains)
+     - `GOOGLE_REDIRECT_URI=https://<your-backend-domain>/api/gmail/oauth/callback`
+     - Strong `JWT_SECRET`, `TOKEN_ENCRYPTION_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
+2. **Deploy Frontend on Vercel:**
+   - Import `https://github.com/sriyamini985/Sendora.git` in Vercel (root `vercel.json` automatically installs and builds `client/` into `client/dist`).
+   - Add Vercel Environment Variable:
+     - `VITE_API_BASE_URL=https://<your-backend-domain>`
+   - *(Tip: For same-origin cookies without `COOKIE_SAME_SITE=none`, add `{ "source": "/api/:path*", "destination": "https://<your-backend-domain>/api/:path*" }` before the catch-all rewrite in `vercel.json` and leave `VITE_API_BASE_URL` unset.)*
+3. **Google Cloud Console Update:**
+   - Add `https://<your-backend-domain>/api/gmail/oauth/callback` (and/or Vercel URL if proxied) under **Authorized redirect URIs**, and `https://<your-vercel-app>.vercel.app` under **Authorized JavaScript origins**.
+
+### Docker Compose (Single-Host Self-Hosted)
 ```bash
 docker compose up -d --build
 ```

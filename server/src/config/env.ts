@@ -26,6 +26,7 @@ const envSchema = z.object({
   APP_BASE_URL: z.string().url().default('http://localhost:5173'),
   SERVER_BASE_URL: z.string().url().default('http://localhost:4000'),
   CORS_ORIGINS: z.string().optional().default(''),
+  COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).default('lax'),
   DB_CLIENT: z.enum(['sqlite', 'postgres']).default('sqlite'),
   SQLITE_DB_PATH: z.string().default('./data/bss_email_automation.sqlite'),
   DATABASE_URL: z.string().optional().default(''),
