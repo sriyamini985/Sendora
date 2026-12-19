@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+server/data/
+.DS_Store

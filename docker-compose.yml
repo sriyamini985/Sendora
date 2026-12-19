@@ -1,0 +1,18 @@
+services:
+  sendora:
+    build: .
+    container_name: sendora-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      SQLITE_DB_PATH: /app/server/data/sendora.sqlite
+    ports:
+      - "4000:4000"
+    volumes:
+      - sendora_data:/app/server/data
+
+volumes:
+  sendora_data:
