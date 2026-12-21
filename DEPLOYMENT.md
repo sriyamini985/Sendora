@@ -83,9 +83,33 @@ server {
 
 ---
 
-## 4. Build & Run (Vercel Frontend + Persistent Backend, or Docker)
+## 4. Build & Run (Single-Platform Deployment Recommended)
 
-### Recommended Split Deployment: Frontend on Vercel + Backend on Render / Railway
+Sendora's [Dockerfile](./Dockerfile) compiles **both** the React frontend (`client/dist`) and the Express backend (`server/dist`) into one container on port `4000`. Deploying on a single platform gives you same-origin `SameSite=Lax` cookies, live SSE progress streams, and persistent SQLite storage with zero CORS issues.
+
+### Option A: Railway (Single Platform — Fastest)
+1. In [Railway](https://railway.com/), click **New Project → Deploy from GitHub repo** and select `sriyamini985/Sendora` (`railway.json` + `Dockerfile` are auto-detected).
+2. Add a **Volume** mounted at `/app/server/data`.
+3. Generate a Railway public domain (`https://<your-app>.up.railway.app`).
+4. Set Environment Variables on the service:
+   - `NODE_ENV=production`
+   - `SQLITE_DB_PATH=/app/server/data/sendora.sqlite`
+   - `APP_BASE_URL=https://<your-app>.up.railway.app`
+   - `SERVER_BASE_URL=https://<your-app>.up.railway.app`
+   - `CORS_ORIGINS=https://<your-app>.up.railway.app`
+   - `COOKIE_SAME_SITE=lax`
+   - `JWT_SECRET` (random 48+ char string)
+   - `TOKEN_ENCRYPTION_KEY` (64 hex chars)
+   - `ADMIN_EMAIL` & `ADMIN_PASSWORD` (strong password)
+   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI=https://<your-app>.up.railway.app/api/gmail/oauth/callback`
+   - `GMAIL_SENDER_ADDRESS=brainandspinesociety.bass@gmail.com`, `GMAIL_SENDER_NAME=Sendora`
+5. In **Google Cloud Console → OAuth Client**, add `https://<your-app>.up.railway.app` (JavaScript origin) and `https://<your-app>.up.railway.app/api/gmail/oauth/callback` (Redirect URI).
+
+### Option B: Render (Single Platform via `render.yaml`)
+1. In [Render](https://render.com/), click **New → Blueprint** and connect `sriyamini985/Sendora` (`render.yaml` provisions the `sendora` Starter web service with a 1 GB persistent disk at `/app/server/data`).
+2. Fill in the prompted `sync: false` variables using your Render service URL `https://<your-service>.onrender.com` for `APP_BASE_URL`, `SERVER_BASE_URL`, `CORS_ORIGINS`, and `GOOGLE_REDIRECT_URI=https://<your-service>.onrender.com/api/gmail/oauth/callback`.
+
+### Option C: Split Deployment (Vercel Frontend + Render/Railway Backend)
 
 Because Sendora uses a persistent background email queue, SSE progress streams, and SQLite/PostgreSQL storage, deploy the **frontend (`client/`) on Vercel** and the **backend (`server/`) on Render, Railway, or Fly.io**:
 

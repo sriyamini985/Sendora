@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sendora-api
+    name: sendora
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: starter
@@ -27,7 +27,7 @@ services:
       - key: SOCIETY_CONTACT_EMAIL
         value: brainandspinesociety.bass@gmail.com
       - key: COOKIE_SAME_SITE
-        value: none
+        value: lax
       - key: APP_BASE_URL
         sync: false
       - key: SERVER_BASE_URL
